@@ -24,11 +24,11 @@ The [SD palette ZIP](https://github.com/EstebanPdN/red-viper-color-3ds/releases/
 ## Beta notes
 
 I checked Full Color with both download formats in Azahar's New and Old 3DS
-modes. Tests on real consoles are still pending. This beta uses the original
-renderer for anaglyph and local multiplayer. Full Color can run slower in
-complex scenes, and some eye-specific or context-dependent tiles can use
-different colors. Switch to Single Color in **Settings → Image and Color**
-if you run into a rendering issue.
+modes. I haven’t verified these results on hardware. This beta uses the original
+renderer for anaglyph and local multiplayer. Full Color can run slower in complex scenes. Players have reported different colors
+in the left and right eyes in [Galactic Pinball](https://github.com/EstebanPdN/red-viper-color-3ds/issues/1)
+and [Vertical Force](https://github.com/EstebanPdN/red-viper-color-3ds/issues/2).
+If you see this, switch to **Single Color** in **Settings → Image and Color**.
 
 [Source and build instructions](emulator/BUILDING.md) · [Licenses and credits](emulator/LICENSES.md)
 

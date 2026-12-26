@@ -17,11 +17,12 @@ spaces as required by the upstream Makefile.
 export DEVKITPRO=/opt/devkitpro
 export DEVKITARM="$DEVKITPRO/devkitARM"
 export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
-make -j6 release TARGET=red-viper-color GIT_HASH=e28d8f5-beta-01 \
-  MAKEROM="$(command -v makerom)" BANNERTOOL="$(command -v bannertool)"
+make -j6 release TARGET=red-viper-color
 ```
 
-Run that command inside `emulator/`. It builds `red-viper-color.cia` and
+Run that command inside `emulator/` with `makerom` and `bannertool` on your PATH. You can also pass `MAKEROM=/path/to/makerom` and `BANNERTOOL=/path/to/bannertool` to Make.
+
+The release target builds `red-viper-color.cia` and
 `red-viper-color.3dsx`. Place external game and palette files on SD.
 
 ## Host format check
@@ -29,9 +30,11 @@ Run that command inside `emulator/`. It builds `red-viper-color.cia` and
 From `emulator/`, with Clang and a POSIX shell:
 
 ```sh
+check=$(mktemp)
+trap 'rm -f "$check"' EXIT
 clang -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined \
-  -Iinclude tests/check-vbcp.c source/common/vbcp.c -o /tmp/rvc-check-vbcp
-/tmp/rvc-check-vbcp ../palettes/*.vbcp
+  -Iinclude tests/check-vbcp.c source/common/vbcp.c -o "$check"
+"$check" ../palettes/*.vbcp
 ```
 
 The check exercises the production reader against the released pack revision

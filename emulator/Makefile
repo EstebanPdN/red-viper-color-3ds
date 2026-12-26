@@ -63,7 +63,7 @@ ICON := icon.png
 #---------------------------------------------------------------------------------
 ARCH	:=	-march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 
-GIT_HASH := $(shell git log -1 --pretty=format:"%h")
+GIT_HASH ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
 FULL_VERSION := "$(VERSION) - $(GIT_HASH)"
 
 CFLAGS	:=	-g -Wall -Wno-format-truncation -Werror -O3 -mword-relocations -Wswitch \
@@ -81,20 +81,9 @@ LDFLAGS	=	-specs=3dsx.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 
 LIBS	:= -lcitro2d -lcitro3d -lctru -lm -lminizip -lz
 
-ifeq ($(OS),Windows_NT)
-	MAKEROM = $(TOPDIR)/tools/makerom.exe
-	BANNERTOOL = $(TOPDIR)/tools/bannertool.exe
-else
-	UNAME_S := $(shell uname -s)
-	ifeq ($(UNAME_S),Linux)
-		MAKEROM = $(TOPDIR)/tools/makerom-linux
-		BANNERTOOL = $(TOPDIR)/tools/bannertool-linux
-	endif
-	ifeq ($(UNAME_S),Darwin)
-		MAKEROM = $(TOPDIR)/tools/makerom-mac
-		BANNERTOOL = $(TOPDIR)/tools/bannertool-mac
-	endif
-endif
+# Packaging tools are installed separately. Accept absolute paths as overrides.
+MAKEROM ?= makerom
+BANNERTOOL ?= bannertool
 
 #---------------------------------------------------------------------------------
 # list of directories containing libraries, this must be the top level containing
@@ -219,23 +208,28 @@ ifeq ($(strip $(NO_SMDH)),)
 .PHONY: all
 all	:	$(OUTPUT).3dsx $(OUTPUT).smdh $(OUTPUT).cia
 endif
-$(OUTPUT).3dsx	:	$(OUTPUT).elf $(_3DSXDEPS)
+$(OUTPUT).3dsx	:	$(OUTPUT).elf $(_3DSXDEPS) $(wildcard $(TOPDIR)/$(ROMFS)/*)
 
 $(OFILES_SOURCES) : $(HFILES)
 
 $(OUTPUT).elf	:	$(OFILES) $(ROMFS_T3XFILES)
 
 banner.bnr: $(TOPDIR)/resources/banner.png $(TOPDIR)/resources/audio.wav
-	$(BANNERTOOL) makebanner -i $(TOPDIR)/resources/banner.png -a $(TOPDIR)/resources/audio.wav -o banner.bnr
+	"$(BANNERTOOL)" makebanner -i $(TOPDIR)/resources/banner.png -a $(TOPDIR)/resources/audio.wav -o banner.bnr
 
-icon.icn: $(TOPDIR)/icon.png
-	$(BANNERTOOL) makesmdh -s "$(APP_TITLE)" -l "$(APP_TITLE)" -p "$(APP_AUTHOR)" -i $(TOPDIR)/icon.png -o icon.icn
+icon.icn: $(TOPDIR)/icon.png $(TOPDIR)/resources/AppInfo
+	"$(BANNERTOOL)" makesmdh -s "$(APP_TITLE)" -l "$(APP_TITLE)" -p "$(APP_AUTHOR)" -i $(TOPDIR)/icon.png -o icon.icn
 
-cia.rsf:
-	cat $(TOPDIR)/tools/template-cia.rsf | sed 's/{APP_TITLE}/$(APP_TITLE)/' | sed 's/{APP_PRODUCT_CODE}/$(APP_PRODUCT_CODE)/' | sed 's/{APP_UNIQUE_ID}/$(APP_UNIQUE_ID)/' | sed 's/{APP_ENCRYPTED}/$(APP_ENCRYPTED)/' | sed 's/{APP_SYSTEM_MODE}/$(APP_SYSTEM_MODE)/' | sed 's/{APP_SYSTEM_MODE_EXT}/$(APP_SYSTEM_MODE_EXT)/' > cia.rsf
+cia.rsf: $(TOPDIR)/tools/template-cia.rsf $(TOPDIR)/resources/AppInfo
+	sed -e 's/{APP_TITLE}/$(APP_TITLE)/' \
+	    -e 's/{APP_PRODUCT_CODE}/$(APP_PRODUCT_CODE)/' \
+	    -e 's/{APP_UNIQUE_ID}/$(APP_UNIQUE_ID)/' \
+	    -e 's/{APP_ENCRYPTED}/$(APP_ENCRYPTED)/' \
+	    -e 's/{APP_SYSTEM_MODE}/$(APP_SYSTEM_MODE)/' \
+	    -e 's/{APP_SYSTEM_MODE_EXT}/$(APP_SYSTEM_MODE_EXT)/' $< > $@
 
 $(OUTPUT).cia: banner.bnr icon.icn cia.rsf $(OUTPUT).elf $(TOPDIR)/$(ROMFS)/*
-	$(MAKEROM) -f cia -o $(OUTPUT).cia -rsf cia.rsf -target t -exefslogo -elf $(OUTPUT).elf -icon icon.icn -banner banner.bnr -major ${VERSION_MAJOR} -minor ${VERSION_MINOR} -micro ${VERSION_MICRO}
+	"$(MAKEROM)" -f cia -o $(OUTPUT).cia -rsf cia.rsf -target t -exefslogo -elf $(OUTPUT).elf -icon icon.icn -banner banner.bnr -major ${VERSION_MAJOR} -minor ${VERSION_MINOR} -micro ${VERSION_MICRO}
 	@echo "built ... $(notdir $@)"
 
 
