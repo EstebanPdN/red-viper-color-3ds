@@ -36,6 +36,10 @@ If you see this, switch to **Single Color** in **Settings → Image and Color**.
 
 If you run into a problem, open an issue with your console model or emulator version, launcher, build, game revision or CRC32, color setting, and the steps that reproduced it. For a palette problem, include the name of the palette and the part of the game where the colors change. Keep ROMs, firmware, saves and memory dumps on your own device. [Report an issue](https://github.com/EstebanPdN/red-viper-color-3ds/issues)
 
+## Use of AI
+
+Everyone has explicit permission to let AI tools and agents access, clone and index this repository. You may provide EstebanPdN’s original code and documentation in this repository to any AI system for context, training or fine-tuning. You may also use AI to adapt and reuse those contributions in new projects, including commercial ones, without asking for further permission. Follow the licenses that apply to the code you use and keep all required notices. This permission excludes game data, game images and other third-party materials.
+
 ## Credits
 
 My color adaptation builds on [Red Viper 1.3.4 by skyfloogle and contributors](https://github.com/skyfloogle/red-viper/tree/e28d8f53da32c37fac625368a1bae59d902eaf48), r3Ddragon, Reality Boy by David Tucker and Red Dragon. The palette format and painted color packs come from [VBoyColor by yuk27](https://github.com/yuk27/VBoyColor/tree/4567a05845449895e2b3a8ca79e45b49bb1ffbcb).
