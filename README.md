@@ -1,10 +1,10 @@
 <h1 align="center">Red Viper Color for Nintendo 3DS</h1>
 
 <p align="center">
-  <a href="https://github.com/EstebanPdN/red-viper-color-3ds/releases"><img src="https://img.shields.io/github/v/release/EstebanPdN/red-viper-color-3ds?include_prereleases&amp;sort=date&amp;display_name=tag&amp;label=release&amp;color=207451" alt="Newest release including prereleases" height="22"></a>
+  <a href="https://github.com/EstebanPdN/red-viper-color-3ds/releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Festebanpdn.github.io%2Fdata%2Fport-downloads.json&amp;query=%24.viper.versions%5B0%5D.tag&amp;label=release&amp;color=207451&amp;cacheSeconds=3600" alt="Latest release including prereleases" height="22"></a>
   <a href="#what-you-need"><img src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Festebanpdn.github.io%2Fforge-store.html&amp;query=%28%2F%2F%2A%5B%40data-store-repo%3D%27EstebanPdN%2Fred-viper-color-3ds%27%5D%2F%2F%2A%5B%40class%3D%27store-chip+is-console%27%5D%29%5B1%5D&amp;label=platform&amp;color=466982" alt="3DS compatibility in the Forge catalog" height="22"></a>
   <a href="https://github.com/EstebanPdN/red-viper-color-3ds/releases"><img src="https://img.shields.io/github/downloads/EstebanPdN/red-viper-color-3ds/total?label=downloads&amp;color=29698A" alt="Downloads of all GitHub release assets, including checksums and QR codes" height="22"></a>
-  <a href="https://github.com/EstebanPdN/red-viper-color-3ds/issues"><img src="https://img.shields.io/github/issues/EstebanPdN/red-viper-color-3ds?color=7559A2&amp;label=issues" alt="Open issues" height="22"></a>
+  <a href="https://github.com/EstebanPdN/red-viper-color-3ds/issues"><img src="https://img.shields.io/github/issues/EstebanPdN/red-viper-color-3ds?label=issues&amp;color=7559A2" alt="Open issues" height="22"></a>
   <a href="https://github.com/EstebanPdN/red-viper-color-3ds"><img src="https://img.shields.io/github/stars/EstebanPdN/red-viper-color-3ds?style=flat&amp;color=a56c19&amp;label=stars" alt="GitHub stars" height="22"></a>
 </p>
 
@@ -32,6 +32,8 @@
   <a href="https://www.youtube.com/@EstebansForge"><img src="https://raw.githubusercontent.com/EstebanPdN/CitroGX/1954162cdf331aaa0b5793b4b95fcc43497b8c1d/docs/images/youtube.svg" alt="YouTube" width="142" height="46"></a>
   <a href="https://www.patreon.com/c/EstebanPdN"><img src="https://raw.githubusercontent.com/EstebanPdN/CitroGX/1954162cdf331aaa0b5793b4b95fcc43497b8c1d/docs/images/patreon.svg" alt="Support on Patreon" width="216" height="46"></a>
 </p>
+
+<p align="center">This project was developed with the help of <a href="https://openai.com/codex/">OpenAI Codex</a> and <a href="https://claude.com/product/claude-code">Claude Code</a>. <a href="AI_DEVELOPMENT.md">Development notes</a>.</p>
 
 ## What you need
 
@@ -74,12 +76,6 @@ If you see this, switch to **Single Color** in **Settings → Image and Color**.
 
 If you run into a problem, open an issue with your console model or emulator version, launcher, build, game revision or CRC32, color setting, and the steps that reproduced it. For a palette problem, include the name of the palette and the part of the game where the colors change. Keep ROMs, firmware, saves and memory dumps on your own device. [Report an issue](https://github.com/EstebanPdN/red-viper-color-3ds/issues)
 
-## Use of AI
-
-Everyone has explicit permission to let AI tools and agents access, clone and index this repository. You may provide EstebanPdN’s original code and documentation in this repository to any AI system for context, training or fine-tuning. You may also use AI to adapt and reuse those contributions in new projects, including commercial ones, without asking for further permission. Follow the licenses that apply to the code you use and keep all required notices. This permission excludes game data, game images and other third-party materials.
-
 ## Credits
 
 My color adaptation builds on [Red Viper 1.3.4 by skyfloogle and contributors](https://github.com/skyfloogle/red-viper/tree/e28d8f53da32c37fac625368a1bae59d902eaf48), r3Ddragon, Reality Boy by David Tucker and Red Dragon. The palette format and painted color packs come from [VBoyColor by yuk27](https://github.com/yuk27/VBoyColor/tree/4567a05845449895e2b3a8ca79e45b49bb1ffbcb).
-
-This project was developed with the help of [OpenAI Codex](https://openai.com/codex/) and [Claude Code](https://claude.com/product/claude-code). Learn more about the development process [here](AI_DEVELOPMENT.md).
